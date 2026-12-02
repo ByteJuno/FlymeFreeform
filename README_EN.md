@@ -13,7 +13,7 @@
 <p align="center"><a href="README.md">简体中文</a> | <strong>English</strong></p>
 
 > **ByteJuno Fork Notes**: Built on top of [Sillybomo/FlymeFreeform](https://github.com/Sillybomo/FlymeFreeform) (ColorOS 17 adaptation), porting [Yunnijian/FlymeFreeform@0405d81](https://github.com/Yunnijian/FlymeFreeform/commit/0405d81) ("claim corner gesture immediately on touch-down and replay tap if no menu item is selected") to prevent bottom-corner swipes from simultaneously triggering the system home/recents gesture and sending the active app to the background.
-> Trade-off: system gestures inside the corner trigger zone are also suppressed, so keeping the trigger zone compact is recommended. APKs are built by this repository's GitHub Actions and signed with this repository's key — uninstall builds from other sources before installing.
+> Trade-off: system gestures inside the corner trigger zone are also suppressed, so keeping the trigger zone compact is recommended. APKs are built by this repository's GitHub Actions and signed with this repository's key — download from [**ByteJuno/FlymeFreeform Releases**](https://github.com/ByteJuno/FlymeFreeform/releases), and uninstall builds from other sources before installing.
 > Also ports [Minessential's landscape / game-mode mistouch guard](https://github.com/Mangi-11/FlymeFreeform/pull/6) (commit `316d737`): once the corresponding "auto-pause" switch is turned off, enabling the guard prompts "Swipe again" on the first swipe and opens the menu only when you swipe the same side again within 2 seconds.
 > New releases and build notifications from this fork are posted to the Telegram channel [@ByteJuno](https://t.me/ByteJuno).
 
@@ -27,9 +27,9 @@ Meizu Flyme's freeform window interaction makes summoning and dismissing floatin
 
 This Xposed module brings that lightweight, ready-when-you-need-it floating-window experience to ColorOS.
 
-## Latest Upstream Release Note
+## Upstream Sillybomo 0.2.7 Notes
 
-[v0.2.7 Download & Release Notes (Sillybomo)](https://github.com/Sillybomo/FlymeFreeform/releases/tag/v0.2.7) · [ByteJuno Fork Releases](https://github.com/ByteJuno/FlymeFreeform/releases)
+> This upstream fix (`6e64c34`) has been merged into `main`. For ByteJuno-signed builds, download from [ByteJuno/FlymeFreeform Releases](https://github.com/ByteJuno/FlymeFreeform/releases); see [Sillybomo v0.2.7](https://github.com/Sillybomo/FlymeFreeform/releases/tag/v0.2.7) for the upstream release.
 
 Version `0.2.7` fixes system gesture bleed-through in the corner trigger zones after a ColorOS update: the newer ColorOS Launcher renamed its gesture entry class (`OplusBaseTouchInteractionService` → `TouchInteractionService`), causing legacy hooks to miss and stop suppressing system back/recents gestures in the trigger zone. This version resolves the entry class with a "legacy-first, new-class fallback" strategy so both older and newer launchers work while normal taps inside the corner area pass through cleanly.
 

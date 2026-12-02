@@ -16,7 +16,7 @@
 > 移植 [Yunnijian/FlymeFreeform@0405d81](https://github.com/Yunnijian/FlymeFreeform/commit/0405d81)
 > 「角落手势按下即独占，未选中时补发点击」，修复角落上滑同时触发系统上滑手势（应用被退到后台）。
 > 代价：角落热区内的系统手势一并被抑制，建议把热区调小。APK 由本仓库 Actions 构建并用本仓库密钥签名，
-> 安装前需先卸载其他来源的版本。
+> 请从 [**本仓库 Releases**](https://github.com/ByteJuno/FlymeFreeform/releases) 下载，安装前需先卸载其他来源的版本。
 > 另移植 [Minessential 的横屏 / 游戏模式防误触](https://github.com/Mangi-11/FlymeFreeform/pull/6)（提交 `316d737`）：
 > 关闭对应的「暂停」后可开启，首次滑动提示「请再划一次」，2 秒内同侧再划才唤出菜单。
 > 本分支的新版本和构建结果会推送到 Telegram 频道 [@ByteJuno](https://t.me/ByteJuno)，欢迎关注。
@@ -33,9 +33,9 @@
 本项目通过 Xposed 模块，将这份即用即走的快捷交互带到 ColorOS。
 
 <!-- @author bomo；用途：公开发行入口、已验证范围及本轮功能说明。 -->
-## 最新发行版
+## 上游 Sillybomo 0.2.7 变更说明
 
-[v0.2.7 下载与更新说明](https://github.com/Sillybomo/FlymeFreeform/releases/tag/v0.2.7)
+> 本仓库已于 `main` 合入以下上游修复（`6e64c34`）。如需使用 ByteJuno 分支签名构建，请前往 [ByteJuno/FlymeFreeform Releases](https://github.com/ByteJuno/FlymeFreeform/releases)；上游原版见 [Sillybomo v0.2.7](https://github.com/Sillybomo/FlymeFreeform/releases/tag/v0.2.7)。
 
 本版（0.2.7）修复系统更新后角落触发区误触系统手势的问题：ColorOS 新版桌面的手势入口类改名（`OplusBaseTouchInteractionService` → `TouchInteractionService`），模块按旧类名挂钩子失败导致触发区内返回、多任务等系统手势不再被压制。本版按「旧类优先、新类兜底」解析入口，新旧桌面均兼容；触发区内普通点击的传递不受影响。
 
